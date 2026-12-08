@@ -11,7 +11,7 @@ namespace UnrealManager.ViewModels;
 public sealed class SyncLaunchViewModel : ProjectPageViewModel
 {
     public override string Title => "Sync & Launch";
-    public override string Icon => "🚀"; // rocket
+    public override string Icon => "\uE768"; // Segoe MDL2 Play
 
     /// <summary>Page subtitle — there is no engine to rebuild on a precompiled launcher build.</summary>
     public string Intro => IsSourceEngine

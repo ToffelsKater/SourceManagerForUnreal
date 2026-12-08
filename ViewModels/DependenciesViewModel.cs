@@ -55,7 +55,7 @@ public sealed class CheckItem : ObservableObject
 public sealed class DependenciesViewModel : PageViewModel
 {
     public override string Title => "Dependencies";
-    public override string Icon => "🔧"; // wrench emoji
+    public override string Icon => "\uE9D9"; // Segoe MDL2 Diagnostic
 
     public ObservableCollection<VsInstance> VsInstances { get; } = [];
     public ObservableCollection<CheckItem> VsChecks { get; } = [];
@@ -165,7 +165,7 @@ public sealed class DependenciesViewModel : PageViewModel
             var missingRequired = VsChecks.Count(c => c.StatusValue == CheckStatus.Missing);
             Status = missingRequired == 0
                 ? "Visual Studio is ready for Unreal Engine source builds."
-                : $"{missingRequired} required component(s) missing - click 'Install missing components'.";
+                : $"{missingRequired} required component(s) missing - click 'Install Missing Components'.";
         }
         finally
         {

@@ -24,11 +24,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Row" Property="Background" Value="{StaticResource PanelBrush}"/>
+                            <Setter TargetName="Row" Property="Background" Value="{StaticResource HoverBrush}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Row" Property="Background" Value="{StaticResource PanelAltBrush}"/>
-                            <Setter TargetName="Row" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                            <Setter TargetName="Row" Property="Background" Value="{StaticResource HoverBrush}"/>
+                            <Setter TargetName="Row" Property="BorderBrush" Value="{StaticResource GlowBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -53,7 +53,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Row" Property="Background" Value="{StaticResource PanelAltBrush}"/>
+                            <Setter TargetName="Row" Property="Background" Value="{StaticResource HoverBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -63,11 +63,12 @@
 
     <!-- Shared status/progress strip -->
     <ControlTemplate x:Key="StatusStrip">
-        <Border Background="{StaticResource PanelAltBrush}" CornerRadius="8" Padding="12,8" Margin="0,0,0,12"
+        <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1"
+                CornerRadius="6" Padding="12,8" Margin="0,0,0,16"
                 Visibility="{Binding Status, Converter={StaticResource StrVis}}">
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="●" Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0"
+                    <TextBlock Text="●" Foreground="{StaticResource LinkBrush}" Margin="0,0,8,0"
                                Visibility="{Binding IsBusy, Converter={StaticResource BoolVis}}"/>
                     <TextBlock Text="{Binding Status}" Foreground="{StaticResource TextBrush}"/>
                 </StackPanel>
@@ -95,14 +96,14 @@
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-                <Button Grid.Column="1" Content="↻ Rescan" Margin="8,0,0,0"
+                <Button Grid.Column="1" Content="Rescan" Margin="8,0,0,0"
                         Command="{Binding RefreshProjectsCommand}"/>
                 <Button Grid.Column="2" Content="Browse…" Margin="8,0,0,0"
                         Command="{Binding BrowseProjectCommand}"/>
             </Grid>
             <StackPanel Orientation="Horizontal"
                         Visibility="{Binding HasDetectedProjects, Converter={StaticResource BoolVis}, ConverterParameter=Invert}">
-                <Button Content="↻ Rescan" Command="{Binding RefreshProjectsCommand}"/>
+                <Button Content="Rescan" Command="{Binding RefreshProjectsCommand}"/>
                 <Button Content="Browse…" Command="{Binding BrowseProjectCommand}"/>
             </StackPanel>
             <TextBlock Text="{Binding ProjectEngineStatus}" Foreground="{StaticResource MutedBrush}"
@@ -121,7 +122,7 @@
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock FontFamily="Segoe UI Semibold" FontSize="14" Text="What is Source Manager?" Margin="0,0,0,6"/>
+                        <TextBlock FontWeight="Medium" FontSize="14" Text="What is Source Manager?" Margin="0,0,0,6"/>
                         <TextBlock Margin="0,2">
                             It walks you through the complete Unreal Engine source-build workflow: it checks and installs the
                             required tools, downloads the engine source from Epic's GitHub, compiles the editor, keeps your
@@ -136,9 +137,9 @@
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock FontFamily="Segoe UI Semibold" FontSize="14" Text="Two kinds of engine — both supported" Margin="0,0,0,6"/>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="Epic Games Launcher (precompiled)"/><Run Text=" — the engine you install from the launcher. The editor is already built and no engine source ships with it, so there is nothing to clone, no Setup.bat and nothing to compile. The Get Source tab finds these automatically: pick one from 'Engines found on this PC' and every engine-compilation action disappears from the app."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="Source build (GitHub)"/><Run Text=" — Epic's UnrealEngine repository, compiled on your machine. Needed to change engine code, debug into the engine or ship a custom engine to your team. This is the workflow the steps below describe."/></TextBlock>
+                        <TextBlock FontWeight="Medium" FontSize="14" Text="Two kinds of engine — both supported" Margin="0,0,0,6"/>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Epic Games Launcher (precompiled)"/><Run Text=" — the engine you install from the launcher. The editor is already built and no engine source ships with it, so there is nothing to clone, no Setup.bat and nothing to compile. The Get Source tab finds these automatically: pick one from 'Engines found on this PC' and every engine-compilation action disappears from the app."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Source build (GitHub)"/><Run Text=" — Epic's UnrealEngine repository, compiled on your machine. Needed to change engine code, debug into the engine or ship a custom engine to your team. This is the workflow the steps below describe."/></TextBlock>
                         <TextBlock Margin="0,6,0,0" Foreground="{StaticResource MutedBrush}"
                                    Text="Either way, everything else works the same: Perforce sync, full project recompiles against the selected engine, dedicated-server builds and launching the editor. Scanning covers the launcher's own manifest, the registry and the usual install folders — press 'Rescan' after installing a new version."/>
                     </StackPanel>
@@ -146,37 +147,37 @@
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock FontFamily="Segoe UI Semibold" FontSize="14" Text="First-time setup on a new workstation" Margin="0,0,0,8"/>
-                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource AccentBrush}" Text="1  "/><Run FontFamily="Segoe UI Semibold" Text="Dependencies"/><Run Text=" — press Install on every red row (Git, Perforce). No Visual Studio? Use 'Install VS 2022 Community' — it selects all Unreal-required workloads for you. Big download, grab a coffee."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource AccentBrush}" Text="2  "/><Run FontFamily="Segoe UI Semibold" Text="GitHub access"/><Run Text=" — the engine source is in a private repository: link your GitHub account to your Epic Games account ('Link GitHub to Epic' button on the Get Source tab) and accept the invitation e-mail from GitHub. 'Test GitHub access' tells you when it works."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource AccentBrush}" Text="3  "/><Run FontFamily="Segoe UI Semibold" Text="Get Source"/><Run Text=" — already have an engine from the Epic Games Launcher? Pick it under 'Engines found on this PC' and skip straight to step 5. For a source build, pick an engine folder (needs ~200 GB free) and a branch (e.g. 5.8, or 'release' for the latest stable), then 'Clone + Setup + Generate'. This downloads tens of GB and takes a while; the log shows progress."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource AccentBrush}" Text="4  "/><Run FontFamily="Segoe UI Semibold" Text="Build"/><Run Text=" — target 'UnrealEditor', configuration 'Development', press Build. A clean build takes 1–3 hours depending on CPU. ShaderCompileWorker is built automatically."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource AccentBrush}" Text="5  "/><Run FontFamily="Segoe UI Semibold" Text="Perforce"/><Run Text=" — enter the team's server address, your user name and password, log in, then pick your workspace (create workspaces in P4V — button provided). Working in more than one stream? Add a branch per stream: each one remembers its own stream, workspace, project and launch arguments. Press 'Load history' at the bottom to see what the team has submitted to the stream lately, and which files changed."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource AccentBrush}" Text="6  "/><Run FontFamily="Segoe UI Semibold" Text="Sync &amp; Launch"/><Run Text=" — pick your project from the list of the ones found on this PC (which also switches to the engine that project was made with), tick the steps you want, and use '🔍 Sanity check' to verify everything before the first run."/></TextBlock>
+                        <TextBlock FontWeight="Medium" FontSize="14" Text="First-time setup on a new workstation" Margin="0,0,0,8"/>
+                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource LinkBrush}" Text="1  "/><Run FontWeight="Medium" Text="Dependencies"/><Run Text=" — press Install on every red row (Git, Perforce). No Visual Studio? Use 'Install VS 2022 Community' — it selects all Unreal-required workloads for you. Big download, grab a coffee."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource LinkBrush}" Text="2  "/><Run FontWeight="Medium" Text="GitHub access"/><Run Text=" — the engine source is in a private repository: link your GitHub account to your Epic Games account ('Link GitHub to Epic' button on the Get Source tab) and accept the invitation e-mail from GitHub. 'Test GitHub Access' tells you when it works."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource LinkBrush}" Text="3  "/><Run FontWeight="Medium" Text="Get Source"/><Run Text=" — already have an engine from the Epic Games Launcher? Pick it under 'Engines found on this PC' and skip straight to step 5. For a source build, pick an engine folder (needs ~200 GB free) and a branch (e.g. 5.8, or 'release' for the latest stable), then 'Clone + Setup + Generate'. This downloads tens of GB and takes a while; the log shows progress."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource LinkBrush}" Text="4  "/><Run FontWeight="Medium" Text="Build"/><Run Text=" — target 'UnrealEditor', configuration 'Development', press Build. A clean build takes 1–3 hours depending on CPU. ShaderCompileWorker is built automatically."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource LinkBrush}" Text="5  "/><Run FontWeight="Medium" Text="Perforce"/><Run Text=" — enter the team's server address, your user name and password, log in, then pick your workspace (create workspaces in P4V — button provided). Working in more than one stream? Add a branch per stream: each one remembers its own stream, workspace, project and launch arguments. Press 'Load history' at the bottom to see what the team has submitted to the stream lately, and which files changed."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run Foreground="{StaticResource LinkBrush}" Text="6  "/><Run FontWeight="Medium" Text="Sync &amp; Launch"/><Run Text=" — pick your project from the list of the ones found on this PC (which also switches to the engine that project was made with), tick the steps you want, and use 'Sanity Check' to verify everything before the first run."/></TextBlock>
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock FontFamily="Segoe UI Semibold" FontSize="14" Text="The tabs in detail" Margin="0,0,0,8"/>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="🔧 Dependencies"/><Run Text=" — verifies Git, Perforce and Visual Studio incl. every workload Unreal needs (C++ desktop &amp; game development, MSVC v143, Windows SDK). One click installs whatever is missing."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="⬇ Get Source"/><Run Text=" — auto-detects every engine installed on the PC (Epic Games Launcher builds and source trees) and lets you pick the one the app works against. The 'Engine version' card compares the selected engine against Epic's release tags on GitHub, so you find out that 5.8.2 shipped while you are still on 5.8.0; for a cloned source tree it updates in place (checkout, Setup.bat, GenerateProjectFiles), for a launcher engine it points you at the Epic Games Launcher. For source builds it also clones Epic's UnrealEngine repository, runs Setup.bat (downloads binary dependencies) and GenerateProjectFiles.bat (creates UE5.sln). Steps can also be run individually, e.g. to re-run Setup.bat after switching branches."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="🔨 Build"/><Run Text=" — with a source engine, compiles any engine target (editor, ShaderCompileWorker, UnrealPak, …) in any configuration with live progress. Also creates and compiles your project's dedicated-server target — one of the main reasons to use a source build. 'Open UE5.sln' jumps into Visual Studio for engine code work. With a precompiled launcher engine the engine-build controls are hidden and only the dedicated-server section remains."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="✨ Create Project"/><Run Text=" — starts a new project from any template the selected engine ships (Blank, Third Person, First Person, … in Blueprint or C++). It copies the template the way the editor's New Project dialog does — renaming its modules and classes, adding the shared content packs it needs — then makes the new project the selected one on every tab. C++ projects get their Visual Studio files generated, and are compiled before the editor opens them."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="🔁 Perforce"/><Run Text=" — connection, login (your password is never stored — only Perforce's own session ticket), workspace selection and manual sync with force/parallel options. Branches live here too: one per stream, each holding its stream, workspace, sync path, changelist, project and launch arguments, so switching branch repoints everything at once instead of five fields by hand. 'Switch workspace' runs p4 switch on the selected stream. It also lists your pending changelists (including the default one), shows exactly which files each holds, and submits the one you pick after a confirmation naming the server, workspace and files. Below that, 'Commit history' lists what the team has already submitted to the stream, grouped by day, with the files each changelist added, edited or deleted — and a button to point the sync at any of them."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="🚀 Sync &amp; Launch"/><Run Text=" — the daily-driver button: pick the branch, then sync latest from Perforce → rebuild engine → rebuild your project's modules → launch the editor. When the branch names a stream, the workspace is switched to it before syncing, so you can never sync one branch and launch another. Each step is optional; most days you only need sync + launch. On a precompiled launcher engine the engine-rebuild step is dropped and the rest renumber."/></TextBlock>
+                        <TextBlock FontWeight="Medium" FontSize="14" Text="The tabs in detail" Margin="0,0,0,8"/>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Dependencies"/><Run Text=" — verifies Git, Perforce and Visual Studio incl. every workload Unreal needs (C++ desktop &amp; game development, MSVC v143, Windows SDK). One click installs whatever is missing."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Get Source"/><Run Text=" — auto-detects every engine installed on the PC (Epic Games Launcher builds and source trees) and lets you pick the one the app works against. The 'Engine version' card compares the selected engine against Epic's release tags on GitHub, so you find out that 5.8.2 shipped while you are still on 5.8.0; for a cloned source tree it updates in place (checkout, Setup.bat, GenerateProjectFiles), for a launcher engine it points you at the Epic Games Launcher. For source builds it also clones Epic's UnrealEngine repository, runs Setup.bat (downloads binary dependencies) and GenerateProjectFiles.bat (creates UE5.sln). Steps can also be run individually, e.g. to re-run Setup.bat after switching branches."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Build"/><Run Text=" — with a source engine, compiles any engine target (editor, ShaderCompileWorker, UnrealPak, …) in any configuration with live progress. Also creates and compiles your project's dedicated-server target — one of the main reasons to use a source build. 'Open UE5.sln' jumps into Visual Studio for engine code work. With a precompiled launcher engine the engine-build controls are hidden and only the dedicated-server section remains."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Create Project"/><Run Text=" — starts a new project from any template the selected engine ships (Blank, Third Person, First Person, … in Blueprint or C++). It copies the template the way the editor's New Project dialog does — renaming its modules and classes, adding the shared content packs it needs — then makes the new project the selected one on every tab. C++ projects get their Visual Studio files generated, and are compiled before the editor opens them."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Perforce"/><Run Text=" — connection, login (your password is never stored — only Perforce's own session ticket), workspace selection and manual sync with force/parallel options. Branches live here too: one per stream, each holding its stream, workspace, sync path, changelist, project and launch arguments, so switching branch repoints everything at once instead of five fields by hand. 'Switch workspace' runs p4 switch on the selected stream. It also lists your pending changelists (including the default one), shows exactly which files each holds, and submits the one you pick after a confirmation naming the server, workspace and files. Below that, 'Commit history' lists what the team has already submitted to the stream, grouped by day, with the files each changelist added, edited or deleted — and a button to point the sync at any of them."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Sync &amp; Launch"/><Run Text=" — the daily-driver button: pick the branch, then sync latest from Perforce → rebuild engine → rebuild your project's modules → launch the editor. When the branch names a stream, the workspace is switched to it before syncing, so you can never sync one branch and launch another. Each step is optional; most days you only need sync + launch. On a precompiled launcher engine the engine-rebuild step is dropped and the rest renumber."/></TextBlock>
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock FontFamily="Segoe UI Semibold" FontSize="14" Text="Troubleshooting" Margin="0,0,0,8"/>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="'Missing Modules' when opening a project"/><Run Text=" — the project was built with a different engine version (e.g. the launcher build). Enable step 3 'Full project recompile' on Sync &amp; Launch: it closes anything holding locks, deletes Intermediate / Binaries / DerivedDataCache / .vs and the stale .sln, checks your enabled plugins exist, regenerates project files and rebuilds from scratch. Marketplace plugins installed into the launcher engine must be copied into the project's Plugins folder first — the step checks this up front and names the missing ones."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="First project start takes forever"/><Run Text=" — the editor compiles thousands of shaders on first load. Normal, one-time; results are cached."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="'Test GitHub access' fails"/><Run Text=" — your GitHub account is not linked to Epic yet, or you haven't accepted GitHub's organization invitation e-mail."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="Perforce suddenly asks for login again"/><Run Text=" — session tickets expire; just log in again on the Perforce tab. The Sanity check spots this."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="Not sure what's wrong?"/><Run Text=" — run '🔍 Sanity check' on Sync &amp; Launch: it tests the whole chain and tells you exactly which tab fixes each problem. The Output Log at the bottom always has the full details."/></TextBlock>
-                        <TextBlock Margin="0,3"><Run FontFamily="Segoe UI Semibold" Text="Found a bug?"/><Run Text=" — the '🐞 Report a bug' button (bottom left) opens a pre-filled issue with your recent log attached, and copies the full report to your clipboard."/></TextBlock>
+                        <TextBlock FontWeight="Medium" FontSize="14" Text="Troubleshooting" Margin="0,0,0,8"/>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="'Missing Modules' when opening a project"/><Run Text=" — the project was built with a different engine version (e.g. the launcher build). Enable step 3 'Full project recompile' on Sync &amp; Launch: it closes anything holding locks, deletes Intermediate / Binaries / DerivedDataCache / .vs and the stale .sln, checks your enabled plugins exist, regenerates project files and rebuilds from scratch. Marketplace plugins installed into the launcher engine must be copied into the project's Plugins folder first — the step checks this up front and names the missing ones."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="First project start takes forever"/><Run Text=" — the editor compiles thousands of shaders on first load. Normal, one-time; results are cached."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="'Test GitHub Access' fails"/><Run Text=" — your GitHub account is not linked to Epic yet, or you haven't accepted GitHub's organization invitation e-mail."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Perforce suddenly asks for login again"/><Run Text=" — session tickets expire; just log in again on the Perforce tab. The Sanity check spots this."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Not sure what's wrong?"/><Run Text=" — run 'Sanity Check' on Sync &amp; Launch: it tests the whole chain and tells you exactly which tab fixes each problem. The Output Log at the bottom always has the full details."/></TextBlock>
+                        <TextBlock Margin="0,3"><Run FontWeight="Medium" Text="Found a bug?"/><Run Text=" — the 'Report a Bug' button (bottom left) opens a pre-filled issue with your recent log attached, and copies the full report to your clipboard."/></TextBlock>
                         <TextBlock Margin="0,8,0,0" Foreground="{StaticResource MutedBrush}"
                                    Text="Settings file: %AppData%\UnrealManager\config.json (per user — safe to delete to reset the app)."/>
                     </StackPanel>
@@ -196,8 +197,8 @@
                 <Control Template="{StaticResource StatusStrip}"/>
 
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                    <Button Content="↻  Refresh" Command="{Binding RefreshCommand}"/>
-                    <Button Content="⬇  Install VS 2022 Community" Command="{Binding InstallVsCommand}"/>
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}"/>
+                    <Button Content="Install VS 2022 Community" Command="{Binding InstallVsCommand}"/>
                 </StackPanel>
 
                 <TextBlock Text="Command-line tools" Style="{StaticResource SectionText}"/>
@@ -217,7 +218,7 @@
                                     <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="2" Text="{Binding Detail}" Foreground="{StaticResource MutedBrush}"
                                                VerticalAlignment="Center"/>
-                                    <Button Grid.Column="3" Content="⬇ Install" Padding="10,4" FontSize="12" Margin="8,0,0,0"
+                                    <Button Grid.Column="3" Content="Install" Padding="10,4" FontSize="12" Margin="8,0,0,0"
                                             Visibility="{Binding ShowInstall, Converter={StaticResource BoolVis}}"
                                             Command="{Binding DataContext.InstallToolCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}"/>
@@ -254,7 +255,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <Button Content="⚙  Install missing components" Style="{StaticResource PrimaryButton}"
+                        <Button Content="Install Missing Components" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding InstallMissingCommand}" HorizontalAlignment="Left" Margin="0,12,0,0"/>
                     </StackPanel>
                 </Border>
@@ -292,10 +293,10 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Button Grid.Column="1" Content="↻ Rescan" Margin="8,0,0,0"
+                            <Button Grid.Column="1" Content="Rescan" Margin="8,0,0,0"
                                     Command="{Binding RefreshEnginesCommand}"/>
                         </Grid>
-                        <Button Content="↻ Rescan" HorizontalAlignment="Left"
+                        <Button Content="Rescan" HorizontalAlignment="Left"
                                 Command="{Binding RefreshEnginesCommand}"
                                 Visibility="{Binding HasDetectedEngines, Converter={StaticResource BoolVis}, ConverterParameter=Invert}"/>
                         <TextBlock Text="{Binding EngineSummary}" Foreground="{StaticResource MutedBrush}"
@@ -325,7 +326,7 @@
                                    Text="This engine folder has the source but no git history (it was not cloned), so it cannot be moved to the newer tag from here — clone the newer release into a fresh folder instead."/>
 
                         <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <Button Content="↻  Check for updates" Command="{Binding CheckUpdatesCommand}"/>
+                            <Button Content="Check for Updates" Command="{Binding CheckUpdatesCommand}"/>
                             <Button Content="{Binding UpdateButtonText}" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding UpdateEngineCommand}"
                                     Visibility="{Binding CanUpdateInPlace, Converter={StaticResource BoolVis}}"/>
@@ -370,8 +371,8 @@
                         </Grid>
 
                         <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <Button Content="Test GitHub access" Command="{Binding TestAccessCommand}"/>
-                            <Button Content="Fetch branches" Command="{Binding FetchBranchesCommand}"/>
+                            <Button Content="Test GitHub Access" Command="{Binding TestAccessCommand}"/>
+                            <Button Content="Fetch Branches" Command="{Binding FetchBranchesCommand}"/>
                             <Button Content="Link GitHub to Epic ↗" Command="{Binding OpenGitHubDocsCommand}"/>
                         </StackPanel>
                     </StackPanel>
@@ -402,12 +403,12 @@
                         <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,0,0,10"
                                    Text="Do it all in one go, or run each step individually."/>
                         <StackPanel Orientation="Horizontal">
-                            <Button Content="▶  Clone + Setup + Generate"
+                            <Button Content="Clone + Setup + Generate"
                                     Style="{StaticResource PrimaryButton}" Command="{Binding RunAllCommand}"/>
                             <Button Content="1. Clone" Command="{Binding CloneCommand}"/>
                             <Button Content="2. Setup.bat" Command="{Binding SetupCommand}"/>
-                            <Button Content="3. Generate project files" Command="{Binding GenerateCommand}"/>
-                            <Button Content="✖ Cancel" Command="{Binding CancelCommand}"/>
+                            <Button Content="3. Generate Project Files" Command="{Binding GenerateCommand}"/>
+                            <Button Content="Cancel" Command="{Binding CancelCommand}"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -453,12 +454,12 @@
                                      Margin="0,0,0,12"
                                      Visibility="{Binding IsBusy, Converter={StaticResource BoolVis}}"/>
                         <StackPanel Orientation="Horizontal">
-                            <Button Content="🔨  Build" Style="{StaticResource PrimaryButton}" Command="{Binding BuildCommand}"
+                            <Button Content="Build" Style="{StaticResource PrimaryButton}" Command="{Binding BuildCommand}"
                                     Visibility="{Binding IsSourceEngine, Converter={StaticResource BoolVis}}"/>
-                            <Button Content="✖ Cancel" Command="{Binding CancelCommand}"/>
+                            <Button Content="Cancel" Command="{Binding CancelCommand}"/>
                             <Button Content="Open UE5.sln" Command="{Binding OpenSolutionCommand}"
                                     Visibility="{Binding IsSourceEngine, Converter={StaticResource BoolVis}}"/>
-                            <Button Content="Open engine folder" Command="{Binding OpenFolderCommand}"/>
+                            <Button Content="Open Engine Folder" Command="{Binding OpenFolderCommand}"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -482,11 +483,11 @@
                         <TextBox Text="{Binding ServerLaunchArgs, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12"/>
 
                         <StackPanel Orientation="Horizontal">
-                            <Button Content="⚙  Create server target" Command="{Binding CreateServerTargetCommand}"/>
-                            <Button Content="🖥  Build dedicated server" Style="{StaticResource PrimaryButton}"
+                            <Button Content="Create Server Target" Command="{Binding CreateServerTargetCommand}"/>
+                            <Button Content="Build Dedicated Server" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding BuildServerCommand}"/>
-                            <Button Content="▶  Launch server" Command="{Binding LaunchServerCommand}"/>
-                            <Button Content="Open output folder" Command="{Binding OpenServerOutputCommand}"/>
+                            <Button Content="Launch Server" Command="{Binding LaunchServerCommand}"/>
+                            <Button Content="Open Output Folder" Command="{Binding OpenServerOutputCommand}"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -544,9 +545,9 @@
                                   IsChecked="{Binding OpenWhenDone}" Margin="0,12,0,0"/>
 
                         <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="✨  Create project" Style="{StaticResource PrimaryButton}"
+                            <Button Content="Create Project" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding CreateCommand}"/>
-                            <Button Content="✖ Cancel" Command="{Binding CancelCommand}"/>
+                            <Button Content="Cancel" Command="{Binding CancelCommand}"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -578,7 +579,7 @@
                             </Grid.ColumnDefinitions>
                             <ComboBox Grid.Column="0" ItemsSource="{Binding Branches}"
                                       SelectedItem="{Binding ActiveBranch}"/>
-                            <Button Grid.Column="1" Content="+ Add branch" Margin="8,0,0,0"
+                            <Button Grid.Column="1" Content="Add Branch" Margin="8,0,0,0"
                                     Command="{Binding AddBranchCommand}"/>
                             <Button Grid.Column="2" Content="Remove" Margin="8,0,0,0"
                                     Command="{Binding RemoveBranchCommand}"/>
@@ -614,14 +615,14 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <PasswordBox Grid.Column="0" x:Name="P4Password"/>
-                            <Button Grid.Column="1" Content="Log in" Margin="8,0,0,0"
+                            <Button Grid.Column="1" Content="Log In" Margin="8,0,0,0"
                                     Command="{Binding LoginCommand}"
                                     CommandParameter="{Binding ElementName=P4Password}"/>
                         </Grid>
 
                         <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="Test connection" Command="{Binding TestCommand}"/>
-                            <Button Content="List workspaces" Command="{Binding ListClientsCommand}"/>
+                            <Button Content="Test Connection" Command="{Binding TestCommand}"/>
+                            <Button Content="List Workspaces" Command="{Binding ListClientsCommand}"/>
                             <Button Content="Open P4V ↗" Command="{Binding OpenP4VCommand}"/>
                         </StackPanel>
                     </StackPanel>
@@ -643,9 +644,9 @@
                             </Grid.ColumnDefinitions>
                             <ComboBox Grid.Column="0" IsEditable="True" ItemsSource="{Binding Streams}"
                                       Text="{Binding Stream, UpdateSourceTrigger=PropertyChanged}"/>
-                            <Button Grid.Column="1" Content="List streams" Margin="8,0,0,0"
+                            <Button Grid.Column="1" Content="List Streams" Margin="8,0,0,0"
                                     Command="{Binding ListStreamsCommand}"/>
-                            <Button Grid.Column="2" Content="Switch workspace" Margin="8,0,0,0"
+                            <Button Grid.Column="2" Content="Switch Workspace" Margin="8,0,0,0"
                                     Command="{Binding SwitchStreamCommand}"/>
                         </Grid>
                         <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,4,0,0"
@@ -666,8 +667,8 @@
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="🔁  Sync now" Style="{StaticResource PrimaryButton}" Command="{Binding SyncCommand}"/>
-                            <Button Content="✖ Cancel" Command="{Binding CancelCommand}"/>
+                            <Button Content="Sync Now" Style="{StaticResource PrimaryButton}" Command="{Binding SyncCommand}"/>
+                            <Button Content="Cancel" Command="{Binding CancelCommand}"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -687,13 +688,13 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="60"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="Change" FontFamily="Segoe UI Semibold" FontSize="12"
+                                <TextBlock Grid.Column="0" Text="Change" FontWeight="Medium" FontSize="12"
                                            Foreground="{StaticResource MutedBrush}"/>
-                                <TextBlock Grid.Column="1" Text="User" FontFamily="Segoe UI Semibold" FontSize="12"
+                                <TextBlock Grid.Column="1" Text="User" FontWeight="Medium" FontSize="12"
                                            Foreground="{StaticResource MutedBrush}"/>
-                                <TextBlock Grid.Column="2" Text="Description" FontFamily="Segoe UI Semibold" FontSize="12"
+                                <TextBlock Grid.Column="2" Text="Description" FontWeight="Medium" FontSize="12"
                                            Foreground="{StaticResource MutedBrush}"/>
-                                <TextBlock Grid.Column="3" Text="Files" FontFamily="Segoe UI Semibold" FontSize="12"
+                                <TextBlock Grid.Column="3" Text="Files" FontWeight="Medium" FontSize="12"
                                            Foreground="{StaticResource MutedBrush}" TextAlignment="Right"/>
                             </Grid>
                         </Border>
@@ -708,7 +709,7 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="60"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{Binding Id}" FontFamily="Segoe UI Semibold"/>
+                                        <TextBlock Grid.Column="0" Text="{Binding Id}" FontWeight="Medium"/>
                                         <TextBlock Grid.Column="1" Text="{Binding User}" TextTrimming="CharacterEllipsis"/>
                                         <TextBlock Grid.Column="2" Text="{Binding DescriptionDisplay}"
                                                    TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
@@ -740,8 +741,8 @@
                         </Border>
 
                         <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="✔  Submit changelist" Command="{Binding SubmitChangeCommand}"/>
-                            <Button Content="🔄  Refresh list" Command="{Binding RefreshChangesCommand}"/>
+                            <Button Content="Submit Changelist…" Command="{Binding SubmitChangeCommand}"/>
+                            <Button Content="Refresh List" Command="{Binding RefreshChangesCommand}"/>
                             <Button Content="Open P4V ↗" Command="{Binding OpenP4VCommand}"/>
                         </StackPanel>
                     </StackPanel>
@@ -765,7 +766,7 @@
                                        Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,0,8,0"/>
                             <ComboBox Grid.Column="1" ItemsSource="{Binding HistoryLimits}"
                                       SelectedItem="{Binding HistoryLimit}"/>
-                            <Button Grid.Column="3" Content="🕘  Load history" Margin="8,0,0,0"
+                            <Button Grid.Column="3" Content="Load History" Margin="8,0,0,0"
                                     Command="{Binding RefreshHistoryCommand}"/>
                         </Grid>
                         <TextBlock Text="{Binding HistoryHeader}" Foreground="{StaticResource MutedBrush}"
@@ -780,7 +781,7 @@
                                     <GroupStyle.HeaderTemplate>
                                         <DataTemplate>
                                             <Border Background="{StaticResource PanelAltBrush}" Padding="10,3">
-                                                <TextBlock Text="{Binding Name}" FontFamily="Segoe UI Semibold"
+                                                <TextBlock Text="{Binding Name}" FontWeight="Medium"
                                                            FontSize="11" Foreground="{StaticResource MutedBrush}"/>
                                             </Border>
                                         </DataTemplate>
@@ -799,8 +800,8 @@
                                                 Margin="0,1,10,0" VerticalAlignment="Top"
                                                 Background="{StaticResource PanelAltBrush}"
                                                 BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
-                                            <TextBlock Text="{Binding UserInitial}" FontFamily="Segoe UI Semibold"
-                                                       FontSize="12" Foreground="{StaticResource AccentBrush}"
+                                            <TextBlock Text="{Binding UserInitial}" FontWeight="Medium"
+                                                       FontSize="12" Foreground="{StaticResource LinkBrush}"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1">
@@ -812,7 +813,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Grid.Column="0" Text="{Binding IdDisplay}"
                                                            FontFamily="Consolas" FontSize="12"
-                                                           Foreground="{StaticResource AccentBrush}"/>
+                                                           Foreground="{StaticResource LinkBrush}"/>
                                                 <TextBlock Grid.Column="1" Text="{Binding User}" Margin="8,0,8,0"
                                                            FontSize="12" Foreground="{StaticResource MutedBrush}"
                                                            TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
@@ -823,13 +824,13 @@
                                             <TextBlock Text="{Binding Summary}" Margin="0,2,0,0"
                                                        TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
-                                                <TextBlock Text="{Binding AddedBadge}" Foreground="#5CC98C"
+                                                <TextBlock Text="{Binding AddedBadge}" Foreground="{StaticResource SuccessBrush}"
                                                            FontFamily="Consolas" FontSize="11" Margin="0,0,8,0"
                                                            Visibility="{Binding AddedBadge, Converter={StaticResource StrVis}}"/>
-                                                <TextBlock Text="{Binding EditedBadge}" Foreground="#E0A458"
+                                                <TextBlock Text="{Binding EditedBadge}" Foreground="{StaticResource WarningBrush}"
                                                            FontFamily="Consolas" FontSize="11" Margin="0,0,8,0"
                                                            Visibility="{Binding EditedBadge, Converter={StaticResource StrVis}}"/>
-                                                <TextBlock Text="{Binding DeletedBadge}" Foreground="#E5646E"
+                                                <TextBlock Text="{Binding DeletedBadge}" Foreground="{StaticResource ErrorTextBrush}"
                                                            FontFamily="Consolas" FontSize="11" Margin="0,0,8,0"
                                                            Visibility="{Binding DeletedBadge, Converter={StaticResource StrVis}}"/>
                                                 <TextBlock Text="{Binding FileCountDisplay}" FontSize="11"
@@ -857,7 +858,7 @@
                             </Grid.RowDefinitions>
 
                             <TextBlock Grid.Row="0" Text="{Binding CommitFilesHeader}" TextWrapping="Wrap"
-                                       FontFamily="Segoe UI Semibold" Foreground="{StaticResource AccentBrush}"
+                                       FontWeight="Medium" Foreground="{StaticResource LinkBrush}"
                                        FontSize="12"/>
 
                             <Border Grid.Row="1" Background="{StaticResource PanelAltBrush}" CornerRadius="6"
@@ -925,7 +926,7 @@
                         </Grid>
 
                         <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="⬇  Sync to this changelist" Command="{Binding SyncToCommitCommand}"/>
+                            <Button Content="Sync to This Changelist" Command="{Binding SyncToCommitCommand}"/>
                             <Button Content="Open P4V ↗" Command="{Binding OpenP4VCommand}"/>
                         </StackPanel>
                     </StackPanel>
@@ -998,13 +999,13 @@
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock Text="{Binding StepStatus}" Foreground="{StaticResource AccentBrush}"
-                                   FontFamily="Segoe UI Semibold" Margin="0,0,0,10"
+                        <TextBlock Text="{Binding StepStatus}" Foreground="{StaticResource LinkBrush}"
+                                   FontWeight="Medium" Margin="0,0,0,10"
                                    Visibility="{Binding StepStatus, Converter={StaticResource StrVis}}"/>
                         <StackPanel Orientation="Horizontal">
-                            <Button Content="🚀  Sync &amp; Launch" Style="{StaticResource PrimaryButton}" Command="{Binding RunCommand}"/>
-                            <Button Content="🔍  Sanity check" Command="{Binding SanityCheckCommand}"/>
-                            <Button Content="✖ Cancel" Command="{Binding CancelCommand}"/>
+                            <Button Content="Sync &amp; Launch" Style="{StaticResource PrimaryButton}" Command="{Binding RunCommand}"/>
+                            <Button Content="Sanity Check" Command="{Binding SanityCheckCommand}"/>
+                            <Button Content="Cancel" Command="{Binding CancelCommand}"/>
                         </StackPanel>
                         <ItemsControl ItemsSource="{Binding SanityResults}" Margin="0,14,0,0">
                             <ItemsControl.ItemTemplate>

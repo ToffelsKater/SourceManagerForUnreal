@@ -12,7 +12,7 @@ namespace UnrealManager.ViewModels;
 public sealed class PerforceViewModel : PageViewModel
 {
     public override string Title => "Perforce";
-    public override string Icon => "🔁"; // sync arrows
+    public override string Icon => "\uE895"; // Segoe MDL2 Sync
 
     public string Port
     {
@@ -218,7 +218,7 @@ public sealed class PerforceViewModel : PageViewModel
 
     /// <summary>Says what is on screen once loaded, and what pressing the button would fetch before that.</summary>
     public string HistoryHeader => Commits.Count == 0
-        ? $"Press 'Load history' to fetch the last {HistoryLimit} submitted changelists on {HistoryScope}."
+        ? $"Press 'Load History' to fetch the last {HistoryLimit} submitted changelists on {HistoryScope}."
         : $"Showing the last {Commits.Count} submitted changelists on {HistoryScope}, newest first.";
 
     /// <summary>The scope line is built from the stream and sync path, so it follows them as they are typed.</summary>
@@ -308,7 +308,7 @@ public sealed class PerforceViewModel : PageViewModel
         var login = await PerforceService.LoginStatusAsync(Conn, ct);
         if (!login.Success)
         {
-            Status = "Not logged in — enter your password and press 'Log in' to load workspaces, " +
+            Status = "Not logged in — enter your password and press 'Log In' to load workspaces, " +
                      "streams, changelists and history.";
             return;
         }
@@ -620,14 +620,14 @@ public sealed class PerforceViewModel : PageViewModel
         while (Commits.Count > commits.Count) Commits.RemoveAt(Commits.Count - 1);
     }
 
-    /// <summary>Points the sync fields at the selected commit, so "Sync now" reproduces that exact state.</summary>
+    /// <summary>Points the sync fields at the selected commit, so "Sync Now" reproduces that exact state.</summary>
     private void SyncToCommit()
     {
         var commit = SelectedCommit;
         if (commit is null) return;
 
         Changelist = commit.Id;
-        Status = $"Sync target set to changelist {commit.Id} — press 'Sync now' to get the workspace to that state.";
+        Status = $"Sync target set to changelist {commit.Id} — press 'Sync Now' to get the workspace to that state.";
     }
 
     private Task SyncAsync() => RunBusyAsync($"p4 sync ({Client})", async ct =>

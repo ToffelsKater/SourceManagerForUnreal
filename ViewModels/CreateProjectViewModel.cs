@@ -13,7 +13,7 @@ namespace UnrealManager.ViewModels;
 public sealed class CreateProjectViewModel : PageViewModel
 {
     public override string Title => "Create Project";
-    public override string Icon => "✨"; // sparkles
+    public override string Icon => "\uE710"; // Segoe MDL2 Add
 
     public ObservableCollection<ProjectTemplate> Templates { get; } = [];
 

@@ -4,5 +4,5 @@ namespace UnrealManager.ViewModels;
 public sealed class TutorialViewModel : PageViewModel
 {
     public override string Title => "Guide";
-    public override string Icon => "📖"; // open book
+    public override string Icon => "\uE736"; // Segoe MDL2 ReadingMode
 }

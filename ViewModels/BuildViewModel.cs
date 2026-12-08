@@ -10,7 +10,7 @@ namespace UnrealManager.ViewModels;
 public sealed partial class BuildViewModel : ProjectPageViewModel
 {
     public override string Title => "Build";
-    public override string Icon => "🔨"; // hammer
+    public override string Icon => "\uE90F"; // Segoe MDL2 Repair (wrench)
 
     /// <summary>Page subtitle — a precompiled engine leaves only the project-side half of this page.</summary>
     public string Intro => IsSourceEngine
@@ -138,7 +138,7 @@ public sealed partial class BuildViewModel : ProjectPageViewModel
         var target = EngineService.FindServerTargetName(ProjectPath);
         if (target is null)
         {
-            ServerStatus = "No server target yet - click 'Create server target' to add <Name>Server.Target.cs.";
+            ServerStatus = "No server target yet - click 'Create Server Target' to add <Name>Server.Target.cs.";
             return;
         }
         ServerStatus = ServerExeExists

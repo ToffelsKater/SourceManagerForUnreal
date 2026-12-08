@@ -11,7 +11,7 @@ namespace UnrealManager.ViewModels;
 public sealed class SourceViewModel : PageViewModel
 {
     public override string Title => "Get Source";
-    public override string Icon => "⬇"; // download arrow
+    public override string Icon => "\uE896"; // Segoe MDL2 Download
 
     public string RemoteUrl
     {
@@ -122,7 +122,7 @@ public sealed class SourceViewModel : PageViewModel
         _update?.HasUpdate == true && IsSourceEngine && !EngineUpdateService.IsGitWorkTree(EngineRoot);
 
     public string UpdateButtonText =>
-        _update?.NewerPatch is null ? "⬇  Update engine" : $"⬇  Update to {_update.NewerPatch}";
+        _update?.NewerPatch is null ? "Update Engine" : $"Update to {_update.NewerPatch}";
 
     private void RaiseUpdateProperties()
     {

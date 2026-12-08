@@ -1,15 +1,21 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- Metro Aero UI Kit, Aero Dark theme. Values come from the kit's tokens.json; the kit's
+         token name is noted on each. Metro decides layout and type, Aero decides how chrome is lit:
+         glass panels over an aurora ground, gloss-capped controls, glows on hover. WPF has no
+         backdrop blur, so glass here is translucency over the (already soft) aurora. -->
+
     <!-- Palette -->
-    <Color x:Key="BgColor">#1B1E24</Color>
-    <Color x:Key="PanelColor">#242832</Color>
-    <Color x:Key="PanelAltColor">#2C313D</Color>
-    <Color x:Key="AccentColor">#4C8DFF</Color>
-    <Color x:Key="AccentHoverColor">#6BA4FF</Color>
-    <Color x:Key="TextColor">#E6E9EF</Color>
-    <Color x:Key="MutedColor">#9AA0AE</Color>
-    <Color x:Key="BorderColor">#39404E</Color>
+    <Color x:Key="BgColor">#0B1A2A</Color>             <!-- surface-page -->
+    <Color x:Key="PanelColor">#CC102236</Color>        <!-- surface-panel -->
+    <Color x:Key="PanelAltColor">#21405E</Color>       <!-- surface-control -->
+    <Color x:Key="AccentColor">#1462AE</Color>         <!-- accent -->
+    <Color x:Key="AccentHoverColor">#1668B6</Color>    <!-- accent-hover -->
+    <Color x:Key="TextColor">#FFFFFF</Color>           <!-- ink -->
+    <Color x:Key="MutedColor">#A9BFD3</Color>          <!-- ink-muted -->
+    <Color x:Key="BorderColor">#2E8CBEF0</Color>       <!-- line -->
+    <Color x:Key="GlowColor">#4CC2FF</Color>           <!-- accent-glow -->
 
     <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}"/>
     <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}"/>
@@ -19,8 +25,93 @@
     <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
     <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}"/>
     <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="GlowBrush" Color="{StaticResource GlowColor}"/>
+    <SolidColorBrush x:Key="SubtleBrush" Color="#93A9BD"/>           <!-- ink-subtle -->
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#6C849A"/>     <!-- ink-disabled -->
+    <SolidColorBrush x:Key="LinkBrush" Color="#5FD0FF"/>             <!-- link: accent-coloured text -->
+    <SolidColorBrush x:Key="FocusBrush" Color="#4CC2FF"/>            <!-- focus -->
+    <SolidColorBrush x:Key="LineStrongBrush" Color="#5F7D9B"/>       <!-- line-strong -->
+    <SolidColorBrush x:Key="InputBrush" Color="#D9081422"/>          <!-- surface-input -->
+    <SolidColorBrush x:Key="DialogBrush" Color="#E00E1E30"/>         <!-- surface-dialog -->
+    <SolidColorBrush x:Key="NavBrush" Color="#B806101C"/>            <!-- surface-nav -->
+    <SolidColorBrush x:Key="MenuBrush" Color="#F0162A40"/>           <!-- surface-menu -->
+    <SolidColorBrush x:Key="HoverBrush" Color="#385AAAF0"/>          <!-- surface-hover -->
+    <SolidColorBrush x:Key="SelectionEdgeBrush" Color="#8C78BEFF"/>  <!-- selection-edge -->
+    <SolidColorBrush x:Key="AccentSelectBrush" Color="#1766B4"/>     <!-- accent-select -->
+    <SolidColorBrush x:Key="SurfaceDisabledBrush" Color="#1A2B3D"/>  <!-- surface-disabled -->
+    <SolidColorBrush x:Key="ControlDisabledBrush" Color="#2A3D51"/>  <!-- control-disabled -->
+    <SolidColorBrush x:Key="TrackBrush" Color="#8C040C16"/>          <!-- track -->
+    <SolidColorBrush x:Key="EdgeBrush" Color="#38FFFFFF"/>           <!-- glass-edge -->
+    <SolidColorBrush x:Key="ShadeBrush" Color="#59000000"/>          <!-- glass-shade -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#2FB84F"/>          <!-- success -->
+    <SolidColorBrush x:Key="WarningBrush" Color="#F2A50C"/>          <!-- warning -->
+    <SolidColorBrush x:Key="ErrorBrush" Color="#C8302A"/>            <!-- error (fills only) -->
+    <!-- The kit's error red is a fill colour (3.3:1 as text on glass); text needs a lighter red. -->
+    <SolidColorBrush x:Key="ErrorTextBrush" Color="#E5646E"/>
 
-    <!-- Base text -->
+    <!-- Glass border: the lit glass-edge along the top, fading into the line hairline. -->
+    <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#38FFFFFF" Offset="0"/>
+        <GradientStop Color="#2E8CBEF0" Offset="0.06"/>
+    </LinearGradientBrush>
+
+    <!-- Gloss fills: glass-gloss (0.30 white) at the top fading to glass-gloss-mid (0.07) by 46%,
+         cut clean at the midline, a slight shade below. Pre-blended over each base colour.
+         Pressed fills flip the gloss to the bottom half. -->
+    <LinearGradientBrush x:Key="AccentGlossBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#5A91C6" Offset="0"/>
+        <GradientStop Color="#246DB4" Offset="0.46"/>
+        <GradientStop Color="#1462AE" Offset="0.46"/>
+        <GradientStop Color="#115797" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AccentHoverGlossBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#5C95CC" Offset="0"/>
+        <GradientStop Color="#2673BB" Offset="0.46"/>
+        <GradientStop Color="#1668B6" Offset="0.46"/>
+        <GradientStop Color="#135A9E" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AccentPressedGlossBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#0B3F73" Offset="0"/>
+        <GradientStop Color="#0E4C8A" Offset="0.54"/>
+        <GradientStop Color="#1F5992" Offset="0.54"/>
+        <GradientStop Color="#5682AD" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ControlGlossBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#64798E" Offset="0"/>
+        <GradientStop Color="#314D69" Offset="0.46"/>
+        <GradientStop Color="#21405E" Offset="0.46"/>
+        <GradientStop Color="#183049" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ControlPressedGlossBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#142A40" Offset="0"/>
+        <GradientStop Color="#183049" Offset="0.54"/>
+        <GradientStop Color="#2A4865" Offset="0.54"/>
+        <GradientStop Color="#5A7088" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SuccessGlossBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#6DCD84" Offset="0"/>
+        <GradientStop Color="#3EBE5C" Offset="0.46"/>
+        <GradientStop Color="#2FB84F" Offset="0.46"/>
+        <GradientStop Color="#279A42" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- shadow-glow / shadow-window -->
+    <DropShadowEffect x:Key="Glow" Color="#4CC2FF" ShadowDepth="0" BlurRadius="14" Opacity="0.7"/>
+    <DropShadowEffect x:Key="WindowShadow" Color="Black" ShadowDepth="6" BlurRadius="20" Opacity="0.55"/>
+
+    <!-- Focus: a solid 2px focus ring, offset 2px. -->
+    <Style x:Key="FocusRing">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="-3" Stroke="{StaticResource FocusBrush}" StrokeThickness="2"
+                               RadiusX="4" RadiusY="4" SnapsToDevicePixels="True"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Text: one family, Segoe UI; no weight beyond 500, hierarchy from size and colour. -->
     <Style TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
         <Setter Property="FontFamily" Value="Segoe UI"/>
@@ -28,101 +119,108 @@
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
 
+    <!-- display -->
     <Style x:Key="HeaderText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="FontSize" Value="20"/>
-        <Setter Property="Margin" Value="0,0,0,4"/>
+        <Setter Property="FontFamily" Value="Segoe UI Light"/>
+        <Setter Property="FontSize" Value="36"/>
+        <Setter Property="LineHeight" Value="44"/>
+        <Setter Property="Margin" Value="0,0,0,2"/>
     </Style>
 
+    <!-- subtitle -->
     <Style x:Key="SubHeaderText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="FontSize" Value="12"/>
-        <Setter Property="Margin" Value="0,0,0,12"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="LineHeight" Value="20"/>
+        <Setter Property="Margin" Value="0,0,0,24"/>
     </Style>
 
+    <!-- title -->
     <Style x:Key="SectionText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="Margin" Value="0,14,0,6"/>
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="LineHeight" Value="24"/>
+        <Setter Property="Margin" Value="0,4,0,8"/>
     </Style>
 
     <Style x:Key="LabelText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="FontSize" Value="12"/>
-        <Setter Property="Margin" Value="0,0,0,3"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
     </Style>
 
-    <!-- Buttons -->
+    <!-- Buttons: gloss-capped, a lit inner top edge over a dark outer edge; hover glows,
+         pressed sinks and flips the gloss, disabled goes flat. -->
     <Style TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="Background" Value="{StaticResource PanelAltBrush}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Background" Value="{StaticResource ControlGlossBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource ShadeBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="FontSize" Value="13"/>
-        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="Padding" Value="16,8"/>
         <Setter Property="Margin" Value="0,0,8,0"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="border" Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
+                    <Grid x:Name="root">
+                        <Border x:Name="fill" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3"/>
+                        <Border x:Name="edge" Margin="1" CornerRadius="2"
+                                BorderBrush="{StaticResource EdgeBrush}" BorderThickness="0,1,0,0"/>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                                          Margin="{TemplateBinding Padding}"/>
-                    </Border>
+                                          Margin="{TemplateBinding Padding}" RecognizesAccessKey="True"/>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource BorderBrush}"/>
+                            <Setter TargetName="root" Property="Effect" Value="{StaticResource Glow}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="root" Property="Effect" Value="{x:Null}"/>
+                            <Setter TargetName="edge" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.4"/>
+                            <Setter TargetName="fill" Property="Background" Value="{StaticResource SurfaceDisabledBrush}"/>
+                            <Setter TargetName="edge" Property="Visibility" Value="Collapsed"/>
+                            <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
                             <Setter Property="Cursor" Value="Arrow"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource ControlPressedGlossBrush}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
-        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="border" Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                                          Margin="{TemplateBinding Padding}"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource AccentHoverBrush}"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.4"/>
-                            <Setter Property="Cursor" Value="Arrow"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="{StaticResource AccentGlossBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource AccentHoverGlossBrush}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource AccentPressedGlossBrush}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
-    <!-- TextBox -->
+    <!-- Text fields: recessed wells; focus turns the border to the focus colour. -->
     <Style TargetType="TextBox">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="Background" Value="{StaticResource BgBrush}"/>
+        <Setter Property="Background" Value="{StaticResource InputBrush}"/>
         <Setter Property="CaretBrush" Value="{StaticResource TextBrush}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource GlowBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="8,6"/>
         <Setter Property="FontSize" Value="13"/>
@@ -130,23 +228,33 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
-                    <Border Background="{TemplateBinding Background}"
+                    <Border x:Name="b" Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
-                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="False"/>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource SelectionEdgeBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource FocusBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource SurfaceDisabledBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <!-- PasswordBox -->
     <Style TargetType="PasswordBox">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="Background" Value="{StaticResource BgBrush}"/>
+        <Setter Property="Background" Value="{StaticResource InputBrush}"/>
         <Setter Property="CaretBrush" Value="{StaticResource TextBrush}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrongBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="8,6"/>
         <Setter Property="FontSize" Value="13"/>
@@ -154,39 +262,88 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="PasswordBox">
-                    <Border Background="{TemplateBinding Background}"
+                    <Border x:Name="b" Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
-                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="False"/>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource SelectionEdgeBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource FocusBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <!-- CheckBox -->
+    <!-- CheckBox: a recessed box that fills with glossy accent when checked. -->
     <Style TargetType="CheckBox">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Margin" Value="0,4"/>
+        <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="box" Width="16" Height="16" CornerRadius="2" VerticalAlignment="Center"
+                                Background="{StaticResource InputBrush}"
+                                BorderBrush="{StaticResource LineStrongBrush}" BorderThickness="1">
+                            <Path x:Name="check" Data="M 3,7 L 6,10 L 11,3.5" Stroke="White" StrokeThickness="2"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  Visibility="Collapsed"/>
+                        </Border>
+                        <ContentPresenter Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center"
+                                          RecognizesAccessKey="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="box" Property="Effect" Value="{StaticResource Glow}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="box" Property="Background" Value="{StaticResource AccentGlossBrush}"/>
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource ShadeBrush}"/>
+                            <Setter TargetName="check" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="box" Property="Background" Value="{StaticResource ControlDisabledBrush}"/>
+                            <Setter TargetName="box" Property="Effect" Value="{x:Null}"/>
+                            <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
-    <!-- ComboBox: fully dark-themed template (default template ignores our colors) -->
+    <!-- ComboBox: a glossy dropdown head, a near-opaque glass list floating on a window shadow. -->
     <ControlTemplate x:Key="ComboToggle" TargetType="ToggleButton">
-        <Border x:Name="border" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource BorderBrush}"
-                BorderThickness="1" CornerRadius="6">
-            <Path x:Name="arrow" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"
-                  Data="M 0 0 L 4 4 L 8 0 Z" Fill="{StaticResource MutedBrush}"/>
-        </Border>
+        <Grid x:Name="root">
+            <Border Background="{StaticResource ControlGlossBrush}" BorderBrush="{StaticResource ShadeBrush}"
+                    BorderThickness="1" CornerRadius="3"/>
+            <Border Margin="1" CornerRadius="2" BorderBrush="{StaticResource EdgeBrush}" BorderThickness="0,1,0,0"/>
+            <Path x:Name="arrow" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0"
+                  Data="M 0 0 L 4 4 L 8 0" Stroke="{StaticResource MutedBrush}" StrokeThickness="1.5"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
-                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource TextBrush}"/>
+                <Setter TargetName="root" Property="Effect" Value="{StaticResource Glow}"/>
+                <Setter TargetName="arrow" Property="Stroke" Value="{StaticResource TextBrush}"/>
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                <Setter TargetName="arrow" Property="Stroke" Value="{StaticResource TextBrush}"/>
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -194,18 +351,21 @@
     <Style TargetType="ComboBoxItem">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Padding" Value="9,7"/>
+        <Setter Property="Padding" Value="9,6"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBoxItem">
                     <Border x:Name="b" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
-                            CornerRadius="4" Margin="3,1">
+                            CornerRadius="3" Margin="3,1">
                         <ContentPresenter/>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource HoverBrush}"/>
+                        </Trigger>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{StaticResource AccentBrush}"/>
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource AccentSelectBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -215,11 +375,10 @@
 
     <Style TargetType="ComboBox">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="Background" Value="{StaticResource BgBrush}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
         <Setter Property="FontSize" Value="13"/>
-        <Setter Property="Height" Value="34"/>
+        <Setter Property="Height" Value="32"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBox">
@@ -234,18 +393,20 @@
                                           Content="{TemplateBinding SelectedItem}"
                                           ContentTemplate="{TemplateBinding ItemTemplate}"
                                           TextElement.Foreground="{StaticResource TextBrush}"
-                                          Margin="9,0,30,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                          Margin="10,0,30,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
 
                         <TextBox x:Name="PART_EditableTextBox" Style="{x:Null}" Focusable="True"
                                  Background="Transparent" Foreground="{StaticResource TextBrush}"
                                  CaretBrush="{StaticResource TextBrush}" BorderThickness="0"
-                                 Margin="5,0,30,0" VerticalAlignment="Center" Visibility="Hidden"
+                                 Margin="6,0,30,0" VerticalAlignment="Center" Visibility="Hidden"
                                  IsReadOnly="{TemplateBinding IsReadOnly}"/>
 
                         <Popup x:Name="PART_Popup" Placement="Bottom" Focusable="False" AllowsTransparency="True"
-                               IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Slide">
-                            <Border Background="{StaticResource PanelAltBrush}" BorderBrush="{StaticResource BorderBrush}"
-                                    BorderThickness="1" CornerRadius="6" Margin="0,4,0,0"
+                               IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
+                            <!-- Margin leaves room for the shadow inside the popup. -->
+                            <Border Background="{StaticResource MenuBrush}" BorderBrush="{StaticResource GlassBorderBrush}"
+                                    BorderThickness="1" CornerRadius="6" Margin="0,4,14,18" Padding="0,3"
+                                    Effect="{StaticResource WindowShadow}"
                                     MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}">
                                 <ScrollViewer>
@@ -270,7 +431,7 @@
 
     <!-- Row list (P4V-style tables: a header row above, one selectable row per record) -->
     <Style TargetType="ListBox">
-        <Setter Property="Background" Value="{StaticResource BgBrush}"/>
+        <Setter Property="Background" Value="{StaticResource InputBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
@@ -281,6 +442,7 @@
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
     </Style>
 
+    <!-- Hover is the Vista selection band; selection fills glossy accent. -->
     <Style TargetType="ListBoxItem">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
         <Setter Property="Padding" Value="10,6"/>
@@ -288,16 +450,18 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border x:Name="Row" Background="Transparent" Padding="{TemplateBinding Padding}"
-                            SnapsToDevicePixels="True">
+                    <Border x:Name="Row" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
+                            CornerRadius="2" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
                         <ContentPresenter/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Row" Property="Background" Value="{StaticResource PanelAltBrush}"/>
+                            <Setter TargetName="Row" Property="Background" Value="{StaticResource HoverBrush}"/>
+                            <Setter TargetName="Row" Property="BorderBrush" Value="{StaticResource SelectionEdgeBrush}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Row" Property="Background" Value="{StaticResource AccentBrush}"/>
+                            <Setter TargetName="Row" Property="Background" Value="{StaticResource AccentGlossBrush}"/>
+                            <Setter TargetName="Row" Property="BorderBrush" Value="{StaticResource ShadeBrush}"/>
                             <Setter Property="Foreground" Value="White"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -306,22 +470,85 @@
         </Setter>
     </Style>
 
-    <!-- ProgressBar -->
+    <!-- ProgressBar: Vista progress green with gloss in a recessed track. -->
     <Style TargetType="ProgressBar">
-        <Setter Property="Height" Value="6"/>
-        <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
-        <Setter Property="Background" Value="{StaticResource BgBrush}"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Height" Value="10"/>
+        <Setter Property="Foreground" Value="{StaticResource SuccessGlossBrush}"/>
+        <Setter Property="Background" Value="{StaticResource TrackBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource ShadeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
     </Style>
 
-    <!-- Card border -->
+    <!-- Slim glass scrollbars: thumb only, brighter under the cursor. -->
+    <Style x:Key="ScrollThumb" TargetType="Thumb">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Border x:Name="t" Background="#4DA9BFD3" CornerRadius="4" Margin="2"/>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="t" Property="Background" Value="#99A9BFD3"/>
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="t" Property="Background" Value="{StaticResource GlowBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="12"/>
+        <Setter Property="MinWidth" Value="12"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Track.Thumb>
+                            <Thumb Style="{StaticResource ScrollThumb}"/>
+                        </Track.Thumb>
+                    </Track>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Width" Value="Auto"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="Height" Value="12"/>
+                <Setter Property="MinHeight" Value="12"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Track x:Name="PART_Track">
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource ScrollThumb}"/>
+                                </Track.Thumb>
+                            </Track>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="ToolTip">
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="Background" Value="{StaticResource MenuBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Padding" Value="8,5"/>
+    </Style>
+
+    <!-- Glass panel (Card): translucent over the aurora, a 1px line border lit along the top. -->
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="10"/>
-        <Setter Property="Padding" Value="18"/>
-        <Setter Property="Margin" Value="0,0,0,14"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="Margin" Value="0,0,0,16"/>
     </Style>
 
 </ResourceDictionary>

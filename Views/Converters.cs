@@ -52,12 +52,12 @@ public sealed class StringToBrushConverter : IValueConverter
         => throw new NotSupportedException();
 }
 
-/// <summary>[item, currentPage] -> accent brush when they are the same object, else transparent. Highlights the active nav item.</summary>
+/// <summary>[item, currentPage] -> glossy accent brush when they are the same object, else transparent. Highlights the active nav item.</summary>
 public sealed class SelectedToBrushConverter : IMultiValueConverter
 {
     public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
         => values.Length == 2 && ReferenceEquals(values[0], values[1])
-            ? (Application.Current.Resources["AccentBrush"] as Brush)!
+            ? (Application.Current.Resources["AccentGlossBrush"] as Brush)!
             : Brushes.Transparent;
 
     public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)

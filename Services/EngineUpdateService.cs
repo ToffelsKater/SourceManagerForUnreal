@@ -124,7 +124,7 @@ public static class EngineUpdateService
                 LocalVersion = localText,
                 Ok = false,
                 Message = $"Installed version {localText}. Could not read the release tags from GitHub — " +
-                          "use 'Test GitHub access' below to check your linked account.",
+                          "use 'Test GitHub Access' below to check your linked account.",
             };
 
         // A clone checked out at a release tag states its version exactly; one following a branch does
